@@ -1,7 +1,12 @@
 # tet-mino
 
-The field and the pieces of Hangame Tetris 1.3.4: how they turn, fall, lock and clear, what a clear sends,
-and how a game is written down. Python 3.10 or later, and nothing else.
+미노: the field and the pieces of Hangame Tetris 1.3.4. How they turn, fall, lock and clear, what a clear is worth and
+sends, and how a game is written down.
+
+**Here:** all that is true of a field, whoever plays on it. **Not here:** what a game brings its players ([naegong]),
+messages ([hgwire]), pictures. Items, maps, and the modes Race, Survival and Painting are still missing.
+
+Python 3.10 or later, and nothing else.
 
 ```python
 import mino
@@ -21,8 +26,8 @@ print(mino.read("I0a1T0e1+2c").count)                     # ValueError, if the r
 | `mino/play.py` | one player's game with its clock: the bag, hold, falling and locking |
 | `test.py` | `python3 -m unittest`; with `TET4=/path/Tet4.exe` also the tables against the original's own |
 
-Numbers such as 0x643550 are the addresses in `Tet4.exe` where a rule was read. The tables are data, so that
-the same rules in another language need not repeat them.
+The tables are data, so that another language need not repeat them, and they are the original's: numbers such as
+0x643550 are the addresses in `Tet4.exe` where a rule was read.
 
 ## Moves
 
@@ -31,4 +36,8 @@ the same rules in another language need not repeat them.
 `I0a1T0e1+2c...` Reading checks that every piece fits, lies on something, and can have come from bags
 of seven with one on hold. It does not check that there was a way to get it there, nor the time.
 
-Not here yet: items, maps, and the modes Race, Survival and Painting.
+A part of [tet-pcbang](https://github.com/pie27182/tet-pcbang), which has the map and [the rules for changes][rules].
+
+[naegong]: https://github.com/pie27182/tet-naegong
+[hgwire]: https://github.com/pie27182/tet-hgwire
+[rules]: https://github.com/pie27182/tet-pcbang/blob/main/CONTRIBUTING.md
